@@ -39,41 +39,6 @@ fetch("skills.json")
     printSkills(skills);
   });
 
-// Handle order form submission (file upload + name + email)
-var orderForm = $("#order-form");
-if (orderForm) {
-  orderForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var statusEl = $("#order-status");
-    statusEl.textContent = "Sending...";
-    statusEl.style.color = "black";
-
-    var formData = new FormData(orderForm);
-
-    fetch("/send-order", {
-      method: "POST",
-      body: formData,
-    })
-      .then(function (res) {
-        return res.json();
-      })
-      .then(function (data) {
-        if (data && data.success) {
-          statusEl.textContent = "Order sent! Check your email (or mine).";
-          statusEl.style.color = "green";
-          orderForm.reset();
-        } else {
-          statusEl.textContent = "Error sending order: " + (data && data.error ? data.error : "unknown");
-          statusEl.style.color = "red";
-        }
-      })
-      .catch(function (err) {
-        console.error(err);
-        statusEl.textContent = "Network error while sending order.";
-        statusEl.style.color = "red";
-      });
-  });
-}
 
 function printSkills(skills) {
   skills = sortSkillsByEndorcements(skills);
